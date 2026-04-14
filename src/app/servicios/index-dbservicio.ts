@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { IDBPDatabase, openDB } from 'idb';
 import { Categoria } from '../modelos/categoria.model';
+import { Producto } from '../modelos/producto.model';
 
 @Injectable({
   providedIn: 'root',
@@ -30,5 +31,21 @@ export class IndexDBServicio {
   }
   async todasCategorias () : Promise<Categoria[]>{
     return (await this.dbPromise).getAll('categorias');
+  }
+  //productos
+  async agregarProducto(producto: Producto)  {
+     return (await this.dbPromise).add('productos',producto);
+  }
+  async todosProductos () : Promise<Producto[]>{
+    return (await this.dbPromise).getAll('productos');
+  }
+  async eliminarProducto (id: number) {
+    return (await this.dbPromise).delete('productos', id);
+  }
+  async obtenerProducto (id: number) :Promise<Producto> {
+    return (await this.dbPromise).get('productos', id);
+  }
+  async editarProducto (producto: Producto) {
+    return (await this.dbPromise).put('productos', producto);
   }
 }
